@@ -360,7 +360,9 @@
                         </thead>
                         <tbody id="costTableBody">
                             <tr id="rowPanels">
-                                <td>Láminas PVC</td>
+                                <td><input type="text" id="namePanels" value="Láminas PVC"
+                                        class="w-full bg-transparent outline-none font-medium text-[10px]"
+                                        placeholder="Láminas PVC + Color"></td>
                                 <td class="text-center"><input type="number" id="qtyPanels" value="0"
                                         oninput="updateCosts()"></td>
                                 <td class="text-right"><input type="number" id="pricePanels" value="33000"
@@ -371,7 +373,9 @@
                                             class="fa-solid fa-times"></i></button></td>
                             </tr>
                             <tr id="rowCornices">
-                                <td>Cornisas</td>
+                                <td><input type="text" id="nameCornices" value="Cornisas"
+                                        class="w-full bg-transparent outline-none font-medium text-[10px]"
+                                        placeholder="Cornisas + Color"></td>
                                 <td class="text-center"><input type="number" id="qtyCornices" value="0"
                                         oninput="updateCosts()"></td>
                                 <td class="text-right"><input type="number" id="priceCornices" value="15000"
@@ -643,6 +647,10 @@
                         document.getElementById(id).value = '';
                     });
                     syncClientData();
+
+                    // Restaurar nombres editables
+                    document.getElementById('namePanels').value = 'Láminas PVC';
+                    document.getElementById('nameCornices').value = 'Cornisas';
 
                     ['Panels', 'Cornices', 'Omegas', 'Viguetas', 'Angles', 'ScrewsStructure', 'ScrewsSheet'].forEach(k => {
                         document.getElementById('row' + k).style.display = '';
